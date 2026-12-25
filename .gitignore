@@ -1,0 +1,23 @@
+# Environnement virtuel
+.venv/
+venv/
+
+# Fichiers générés par Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Caches des outils
+.pytest_cache/
+.ruff_cache/
+
+# Secrets et configuration locale
+.env
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

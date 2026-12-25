@@ -1,0 +1,39 @@
+# MarketPulse
+
+Projet étudiant : une application Python avec un dashboard Dash qui compare deux actions
+(Microsoft et Nvidia) à un indice (Nasdaq Composite) sur un an.
+
+Les valeurs suivies et la période sont définies dans `src/config.py`.
+
+## Installation
+
+Prérequis : Python 3.12. Sous Windows, avec PowerShell, depuis la racine du dépôt :
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Sous Linux ou macOS :
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+## Lancer les tests
+
+```
+ruff check .
+ruff format --check .
+pytest -q
+```
+
+Ces trois commandes sont aussi lancées par la CI sur chaque pull request.
+
+## Données de test
+
+Le fichier `tests/fixtures/prices_sample.csv` contient des **données fictives**, inventées pour
+les tests. Ce ne sont pas de vrais cours de bourse. Les tests n'appellent jamais Yahoo Finance.

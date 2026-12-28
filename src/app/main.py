@@ -9,6 +9,7 @@ from src.analytics.kpi import kpi_table
 from src.analytics.performance import to_base100
 from src.analytics.period import period_summary, select_period
 from src.app.figures import build_figure
+
 NAMES = {"indice": "NASDAQ Composite", "A": "Microsoft", "B": "NVIDIA"}
 
 PRICES_SAMPLE = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "prices_sample.csv"

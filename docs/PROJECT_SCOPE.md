@@ -1,13 +1,13 @@
 # MarketPulse : cahier des charges
 
-**Statut : à valider par l'intervenant.** Version du 25 décembre 2026.
+**Statut : indice et actifs arrêtés par l'équipe.** Version du 28 décembre 2026.
 Les informations manquantes sont signalées par « à confirmer ».
 
 ## 1. Équipe et calendrier
 
 | Membre | Rôle |
 |---|---|
-| Yanis | Fondations du dépôt, filtre de période, livraison. Référent (à confirmer) |
+| Yanis | Fondations du dépôt, filtre de période, livraison. Référent |
 | Victor | Données : téléchargement, nettoyage, erreurs |
 | Jonas | Calculs financiers |
 | Stéphane | Dashboard Dash |
@@ -17,7 +17,7 @@ Les informations manquantes sont signalées par « à confirmer ».
 | Objectif interne de rendu | 30 décembre 2026 au soir |
 | Date de rendu officielle | À confirmer |
 | Mode de rendu officiel | À confirmer |
-| Validation de l'indice et des actifs | À valider par l'intervenant |
+| Choix de l'indice et des actifs | Arrêté par l'équipe, l'intervenant lui ayant laissé la décision |
 
 ## 2. Question financière et public
 
@@ -35,7 +35,7 @@ indice, sans conseil d'achat.
 | `A` | Microsoft | `MSFT` | Nasdaq (États-Unis) | Yahoo Finance via yfinance |
 | `B` | NVIDIA | `NVDA` | Nasdaq (États-Unis) | Yahoo Finance via yfinance |
 
-**Justification (à valider par l'intervenant) :** les deux actions sont cotées sur le Nasdaq et
+**Justification :** les deux actions sont cotées sur le Nasdaq et
 font partie de l'indice, qui est donc un point de comparaison cohérent. Elles sont cotées en
 dollars, ce qui évite toute conversion de devise.
 
@@ -78,7 +78,25 @@ pourcentage.
 - **Erreurs :** messages clairs si les données sont indisponibles.
 - **Mode échantillon :** données de secours, clairement signalées comme **fictives** à l'écran.
 
-## 7. Tickets
+## 7. Architecture
+
+Le code est séparé en trois parties : `src/data` fournit les prix, `src/analytics` les transforme en
+résultats et `src/app` les affiche. Les tickers et les dates sont dans `src/config.py`.
+
+État de `main` au 28 décembre 2026 :
+
+| Dossier | Rôle | Existe | Prévu |
+|---|---|---|---|
+| `src/data` | Obtenir et nettoyer les prix | Dossier créé, sans code | `loader.py` (#3), `cleaning.py` (#4), `errors.py` et `sample.py` (#5) |
+| `src/analytics` | Calculer | `performance.py` (#6), `period.py` (#13) | `kpi.py` (#7), `risk.py` (#8, facultatif) |
+| `src/app` | Afficher le dashboard | Dossier créé, sans code | `main.py` et `figures.py` (#9), cartes et choix de la période (#10), `data_source.py` (#11) |
+
+Les trois parties échangent le même tableau pandas : une ligne par jour, un index `date` trié et
+trois colonnes de prix, `indice`, `A` et `B`.
+
+## 8. Tickets
+
+Les critères d'acceptation de chaque ticket sont dans les Issues GitHub.
 
 | Issue | Développe | Relit |
 |---|---|---|
@@ -96,14 +114,14 @@ pourcentage.
 | [#12 Recette finale, README et version 1.0.0](https://github.com/yanis928/-Projet_Python_git_linux/issues/12) | Yanis | Stéphane |
 | [#13 Filtre de période](https://github.com/yanis928/-Projet_Python_git_linux/issues/13) | Yanis | Stéphane |
 
-## 8. Lancement et tests
+## 9. Lancement et tests
 
 - **Lancement prévu :** `python -m src.app.main` (pas encore disponible).
 - **Tests :** `pytest -q`, sans accès réseau, avec des données fictives.
 - **Qualité :** `ruff check .` et `ruff format --check .`.
 - **CI :** GitHub Actions lance ces contrôles sur chaque pull request et à chaque push sur `main`.
 
-## 9. Risques et limites
+## 10. Risques et limites
 
 | Risque | Réponse prévue |
 |---|---|
@@ -119,7 +137,7 @@ pourcentage.
 - Microsoft et NVIDIA font partie de l'indice : elles influencent la référence à laquelle on les
   compare.
 
-## 10. Exclusions
+## 11. Exclusions
 
 - L'action Apple.
 - Les prévisions de cours.

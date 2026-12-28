@@ -62,7 +62,7 @@ Dans `src/config.py`, `END` vaut `2026-12-24`, car la date de fin est exclue du 
 | Performance | (dernier prix / premier prix − 1) × 100, en % | Obligatoire |
 | Écart avec l'indice | Performance de l'action − performance de l'indice, en points de pourcentage | Obligatoire |
 | Volatilité annualisée | Écart-type des rendements journaliers × √252 | Facultatif |
-| Drawdown maximal | Plus forte baisse depuis un sommet précédent, en % | Facultatif |
+| Drawdown maximal | Plus forte baisse depuis un sommet précédent, en nombre négatif (-0,20 pour -20 %), affiché en % | Facultatif |
 | Corrélation | Lien entre les rendements journaliers : entre chaque action et l'indice, et entre les deux actions | Facultatif |
 
 **Exemple fictif :** si une action gagne 15 % et l'indice 10 %, l'écart est de +5 points de

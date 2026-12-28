@@ -1,4 +1,4 @@
-﻿"""Application Dash MarketPulse."""
+"""Application Dash MarketPulse."""
 
 from pathlib import Path
 
@@ -9,7 +9,7 @@ from src.analytics.kpi import kpi_table
 from src.analytics.performance import to_base100
 from src.analytics.period import period_summary, select_period
 from src.app.figures import build_figure
-from src.config import NAMES
+NAMES = {"indice": "NASDAQ Composite", "A": "Microsoft", "B": "NVIDIA"}
 
 PRICES_SAMPLE = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "prices_sample.csv"
 PERIOD_OPTIONS = [

@@ -1,4 +1,4 @@
-﻿"""Tests des interactions du dashboard (période, base 100 et KPI)."""
+"""Tests des interactions du dashboard (période, base 100 et KPI)."""
 
 import pandas as pd
 import pytest

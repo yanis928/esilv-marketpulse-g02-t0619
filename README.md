@@ -7,7 +7,19 @@ Les valeurs suivies et la période sont définies dans `src/config.py`.
 
 ## Installation
 
-Prérequis : Python 3.12. Sous Windows, avec PowerShell, depuis la racine du dépôt :
+Prérequis : Git et Python 3.12.
+
+Le dépôt est **privé** : pour le cloner, il faut un compte GitHub qui y a accès.
+
+```
+git clone https://github.com/yanis928/-Projet_Python_git_linux
+cd ./-Projet_Python_git_linux
+```
+
+Avec **GitHub Codespaces**, Python 3.12 est fourni et le dépôt est déjà cloné : il reste à suivre les
+commandes Linux ci-dessous.
+
+Sous Windows, avec PowerShell, depuis la racine du dépôt :
 
 ```powershell
 py -3.12 -m venv .venv

@@ -73,16 +73,31 @@ pourcentage.
 
 ## 6. Dashboard
 
+La page est sobre, sur fond blanc. De haut en bas, elle contient :
+
+- **Titre :** une phrase qui dit quelles actions ont battu l'indice sur la période choisie. Si les
+  données ne couvrent pas toute la durée demandée, elle donne les dates réelles.
+- **Choix de la période :** 1, 3, 6 ou 12 mois (12 par défaut), sous forme d'onglets en texte. À côté
+  sont rappelés les dates, le nombre de séances, la fréquence et l'unité. Le titre, le graphique et
+  les cartes de KPI sont recalculés sur la période choisie, et la base 100 repart de 100 au début de
+  cette période.
+- **Cartes de KPI :** une par série, présentées en trois colonnes, avec le nom, le ticker et la
+  performance. Celle-ci est en vert si elle est positive, en rouge si elle est négative. Les deux
+  actions ont en plus l'écart avec l'indice.
 - **Graphique :** trois courbes en base 100 (prix / premier prix × 100). Elles partent toutes de
-  100, ce qui permet de comparer des prix de niveaux très différents.
-- **Cartes de KPI :** une par série, avec sa performance et, pour les deux actions, l'écart avec
-  l'indice.
-- **Choix de la période :** 1, 3, 6 ou 12 mois. Le graphique et les cartes de KPI sont recalculés
-  sur la période choisie, et la base 100 repart de 100 au début de cette période.
+  100, ce qui permet de comparer des prix de niveaux très différents. Chaque courbe a sa couleur et
+  son nom à son extrémité, sans légende séparée. Une ligne horizontale marque le niveau 100. Au
+  survol, une infobulle donne les valeurs des trois courbes à la même date.
+- **Source des données :** rappelée en bas de page.
+
+La page s'adapte aux cas suivants :
+
+- **Petits écrans :** les cartes de KPI passent sur une ligne par série et le graphique est moins haut.
 - **Erreurs :** si Yahoo Finance est indisponible, la page affiche un message d'erreur clair. Elle ne
   bascule jamais seule sur les données fictives.
 - **Mode échantillon :** choisi au lancement avec la variable d'environnement
-  `MARKETPULSE_SAMPLE=1`. Ses données sont clairement signalées comme **fictives** à l'écran.
+  `MARKETPULSE_SAMPLE=1`. Un bandeau jaune en haut de page et la source en bas de page signalent que
+  les données sont **fictives**.
 
 ## 7. Architecture
 
@@ -93,7 +108,7 @@ résultats et `src/app` les affiche. Les tickers et les dates sont dans `src/con
 |---|---|---|
 | `src/data` | Obtenir et nettoyer les prix | `loader.py` (téléchargement), `cleaning.py` (dates communes), `errors.py` (erreurs de données), `sample.py` (mode échantillon) |
 | `src/analytics` | Calculer | `performance.py` (rendements, performance, base 100), `period.py` (filtre de période), `kpi.py` (tableau de KPI), `risk.py` (indicateurs de risque) |
-| `src/app` | Afficher le dashboard | `main.py` (page et interactions), `figures.py` (graphique), `data_source.py` (choix de la source des prix) |
+| `src/app` | Afficher le dashboard | `main.py` (page et interactions), `figures.py` (graphique), `data_source.py` (choix de la source des prix), `assets/style.css` (apparence de la page, chargé automatiquement par Dash) |
 
 **Du téléchargement à l'affichage :**
 
@@ -130,9 +145,9 @@ Les critères d'acceptation de chaque ticket sont dans les Issues GitHub.
 | [#9 Page Dash et graphique des trois courbes](https://github.com/yanis928/-Projet_Python_git_linux/issues/9) | Stéphane | Jonas |
 | [#10 Cartes de KPI et choix de la période](https://github.com/yanis928/-Projet_Python_git_linux/issues/10) | Stéphane | Victor |
 | [#11 Données réelles et messages d'erreur](https://github.com/yanis928/-Projet_Python_git_linux/issues/11) | Stéphane | Yanis |
-| [#12 Recette finale, README et version 1.0.0](https://github.com/yanis928/-Projet_Python_git_linux/issues/12) | Yanis | Stéphane |
+| [#12 Recette finale, README et version 1.0.0](https://github.com/yanis928/-Projet_Python_git_linux/issues/12) | Yanis | Victor |
 | [#13 Filtre de période](https://github.com/yanis928/-Projet_Python_git_linux/issues/13) | Yanis | Stéphane |
-| [#28 Amélioration du design](https://github.com/yanis928/-Projet_Python_git_linux/issues/28) | Yanis | Stéphane |
+| [#28 Amélioration du design](https://github.com/yanis928/-Projet_Python_git_linux/issues/28) | Yanis | Victor |
 
 ## 9. Lancement et tests
 

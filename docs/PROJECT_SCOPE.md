@@ -132,6 +132,7 @@ Les critères d'acceptation de chaque ticket sont dans les Issues GitHub.
 | [#11 Données réelles et messages d'erreur](https://github.com/yanis928/-Projet_Python_git_linux/issues/11) | Stéphane | Yanis |
 | [#12 Recette finale, README et version 1.0.0](https://github.com/yanis928/-Projet_Python_git_linux/issues/12) | Yanis | Stéphane |
 | [#13 Filtre de période](https://github.com/yanis928/-Projet_Python_git_linux/issues/13) | Yanis | Stéphane |
+| [#28 Amélioration du design](https://github.com/yanis928/-Projet_Python_git_linux/issues/28) | Yanis | Stéphane |
 
 ## 9. Lancement et tests
 

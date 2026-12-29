@@ -50,8 +50,32 @@ bash scripts/run.sh
 Il faut ensuite ouvrir dans un navigateur l'adresse affichée dans le terminal. `Ctrl+C` arrête
 l'application.
 
-> La page Dash est développée dans le ticket #9. Tant qu'il n'est pas fusionné, ces commandes
-> échouent.
+**Mode échantillon :** pour lancer l'application hors ligne, avec des **données fictives**, il faut
+mettre la variable d'environnement `MARKETPULSE_SAMPLE` à `1`.
+
+Sous Windows, avec PowerShell :
+
+```powershell
+$env:MARKETPULSE_SAMPLE = "1"
+python -m src.app.main
+```
+
+Sous Linux ou macOS :
+
+```bash
+export MARKETPULSE_SAMPLE=1
+python -m src.app.main
+```
+
+La variable reste active dans le terminal. Pour revenir aux données réelles, il faut la supprimer
+avec `Remove-Item Env:MARKETPULSE_SAMPLE` sous PowerShell, ou `unset MARKETPULSE_SAMPLE` sous Linux
+et macOS.
+
+Sous Linux, macOS ou Git Bash, l'option `--demo` du script active ce mode pour un seul lancement :
+
+```bash
+bash scripts/run.sh --demo
+```
 
 ## Hypothèses et limites
 
@@ -62,6 +86,8 @@ Le cahier des charges complet est dans [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOP
 - Les prix sont des clôtures journalières ajustées, du 23/12/2025 au 23/12/2026 inclus.
 - Seules les dates communes aux trois séries sont gardées. Aucun prix manquant n'est inventé.
 - Les courbes sont en base 100 : elles partent toutes de 100 au début de la période choisie.
+- La volatilité annualisée suppose **252 jours de bourse par an** : on multiplie l'écart-type des
+  rendements journaliers par la racine de 252.
 
 **Limites :**
 
@@ -76,23 +102,9 @@ Le cahier des charges complet est dans [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOP
 Le fichier `tests/fixtures/prices_sample.csv` contient des **données fictives**, inventées pour
 les tests. Ce ne sont pas de vrais cours de bourse. Les tests n'appellent jamais Yahoo Finance.
 
-## Hypothèse de calcul
-
-La volatilité annualisée suppose **252 jours de bourse par an** : on multiplie l'écart-type des
-rendements journaliers par la racine de 252.
-
 ## Source des données
 
 Les prix viennent de Yahoo Finance, via la bibliothèque `yfinance`. On utilise la **clôture
 ajustée** (`auto_adjust=True`) : elle corrige les dividendes et les divisions d'actions. Sans
 cette correction, une division ferait croire à une chute brutale du cours alors que
 l'actionnaire n'a rien perdu.
-
-## Lancement du dashboard
-
-python -m src.app.main
-
-Mode hors ligne (données fictives) :
-- Windows (PowerShell) : $env:MARKETPULSE_SAMPLE = "1"
-- Mac / Linux : export MARKETPULSE_SAMPLE=1
-

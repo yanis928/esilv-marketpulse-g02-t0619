@@ -1,0 +1,244 @@
+/* Styles du dashboard MarketPulse. Dash charge ce fichier automatiquement. */
+
+:root {
+  --text: #1a1a1a;
+  --muted: #555555;
+  --rule: #d4d4d4;
+  --positive: #15803d;
+  --negative: #b91c1c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.page {
+  max-width: 1100px;
+  padding: 16px 24px 24px;
+}
+
+/* En-tête */
+
+.brand {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+
+/* Messages */
+
+.sample-banner,
+.error-message {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  font-weight: 700;
+}
+
+.sample-banner {
+  background: #ffe58a;
+}
+
+.error-message {
+  border: 1px solid var(--negative);
+  background: #fdecec;
+  color: #8f1414;
+  overflow-wrap: anywhere;
+}
+
+/* Période : les boutons radio de Dash présentés comme des onglets en texte */
+
+.period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 28px;
+  margin-bottom: 14px;
+  padding: 4px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.period-tabs {
+  display: flex;
+  gap: 12px;
+}
+
+.period-tabs .dash-options-list-option {
+  /* Couleur que Dash donne au texte au survol et au focus. */
+  --Dash-Fill-Interactive-Strong: var(--text);
+
+  position: relative;
+  /* Largeur fixe : le passage en gras ne décale pas les autres onglets. */
+  min-width: 56px;
+  margin: 0;
+  padding: 6px 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.period-tabs .dash-options-list-option:hover {
+  text-decoration: underline;
+}
+
+.period-tabs .dash-options-list-option.selected {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.period-tabs .dash-options-list-option:has(input:focus-visible) {
+  outline: 2px solid #1f5fbf;
+  outline-offset: 1px;
+}
+
+/* Le rond est masqué à l'œil mais reste utilisable au clavier. */
+.period-tabs .dash-options-list-option-checkbox {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.period-summary {
+  margin: 0;
+  padding: 6px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Performances */
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi {
+  padding: 0 20px;
+}
+
+.kpi:first-child {
+  padding-left: 0;
+}
+
+.kpi + .kpi {
+  border-left: 1px solid var(--rule);
+}
+
+.kpi-name {
+  margin: 0;
+  font-size: 14px;
+}
+
+.ticker {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.kpi-value {
+  margin: 2px 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.kpi-value.positive {
+  color: var(--positive);
+}
+
+.kpi-value.negative {
+  color: var(--negative);
+}
+
+.kpi-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Graphique */
+
+.chart {
+  height: 420px;
+}
+
+.source {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Petits écrans */
+
+@media (max-width: 700px) {
+  .page {
+    padding: 12px 12px 20px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  /* Une ligne par série : nom et écart à gauche, performance à droite. */
+  .kpi-row {
+    grid-template-columns: 1fr;
+    padding-bottom: 0;
+  }
+
+  .kpi {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 8px 0;
+  }
+
+  .kpi + .kpi {
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+
+  .kpi-value {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  /* Même hauteur que MIN_CHART_HEIGHT dans figures.py. */
+  .chart {
+    height: 340px;
+  }
+}

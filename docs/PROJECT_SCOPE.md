@@ -1,6 +1,6 @@
 # MarketPulse : cahier des charges
 
-**Statut : indice et actifs arrêtés par l'équipe.** Version du 28 décembre 2026.
+**Statut : indice et actifs arrêtés par l'équipe.** Version du 29 décembre 2026.
 Les informations manquantes sont signalées par « à confirmer ».
 
 ## 1. Équipe et calendrier
@@ -58,12 +58,15 @@ Dans `src/config.py`, `END` vaut `2026-12-24`, car la date de fin est exclue du 
 
 | KPI | Définition | Priorité |
 |---|---|---|
-| Premier et dernier prix | Prix à la première et à la dernière date commune | Obligatoire |
+| Premier et dernier prix | Prix à la première et à la dernière date de la période choisie | Obligatoire (calculé, non affiché) |
 | Performance | (dernier prix / premier prix − 1) × 100, en % | Obligatoire |
 | Écart avec l'indice | Performance de l'action − performance de l'indice, en points de pourcentage | Obligatoire |
 | Volatilité annualisée | Écart-type des rendements journaliers × √252 | Facultatif |
-| Drawdown maximal | Plus forte baisse depuis un sommet précédent, en nombre négatif (-0,20 pour -20 %), affiché en % | Facultatif |
+| Drawdown maximal | Plus forte baisse depuis un sommet précédent, en nombre négatif (-0,20 pour -20 %) | Facultatif |
 | Corrélation | Lien entre les rendements journaliers : entre chaque action et l'indice, et entre les deux actions | Facultatif |
+
+Le premier et le dernier prix sont calculés par `kpi_table`, mais ne sont pas affichés dans les
+cartes de KPI.
 
 **Exemple fictif :** si une action gagne 15 % et l'indice 10 %, l'écart est de +5 points de
 pourcentage.
@@ -72,27 +75,43 @@ pourcentage.
 
 - **Graphique :** trois courbes en base 100 (prix / premier prix × 100). Elles partent toutes de
   100, ce qui permet de comparer des prix de niveaux très différents.
-- **Cartes de KPI :** une par série.
+- **Cartes de KPI :** une par série, avec sa performance et, pour les deux actions, l'écart avec
+  l'indice.
 - **Choix de la période :** 1, 3, 6 ou 12 mois. Le graphique et les cartes de KPI sont recalculés
   sur la période choisie, et la base 100 repart de 100 au début de cette période.
-- **Erreurs :** messages clairs si les données sont indisponibles.
-- **Mode échantillon :** données de secours, clairement signalées comme **fictives** à l'écran.
+- **Erreurs :** si Yahoo Finance est indisponible, la page affiche un message d'erreur clair. Elle ne
+  bascule jamais seule sur les données fictives.
+- **Mode échantillon :** choisi au lancement avec la variable d'environnement
+  `MARKETPULSE_SAMPLE=1`. Ses données sont clairement signalées comme **fictives** à l'écran.
 
 ## 7. Architecture
 
 Le code est séparé en trois parties : `src/data` fournit les prix, `src/analytics` les transforme en
 résultats et `src/app` les affiche. Les tickers et les dates sont dans `src/config.py`.
 
-État de `main` au 28 décembre 2026 :
+| Dossier | Rôle | Fichiers |
+|---|---|---|
+| `src/data` | Obtenir et nettoyer les prix | `loader.py` (téléchargement), `cleaning.py` (dates communes), `errors.py` (erreurs de données), `sample.py` (mode échantillon) |
+| `src/analytics` | Calculer | `performance.py` (rendements, performance, base 100), `period.py` (filtre de période), `kpi.py` (tableau de KPI), `risk.py` (indicateurs de risque) |
+| `src/app` | Afficher le dashboard | `main.py` (page et interactions), `figures.py` (graphique), `data_source.py` (choix de la source des prix) |
 
-| Dossier | Rôle | Existe | Prévu |
-|---|---|---|---|
-| `src/data` | Obtenir et nettoyer les prix | Dossier créé, sans code | `loader.py` (#3), `cleaning.py` (#4), `errors.py` et `sample.py` (#5) |
-| `src/analytics` | Calculer | `performance.py` (#6), `period.py` (#13) | `kpi.py` (#7), `risk.py` (#8, facultatif) |
-| `src/app` | Afficher le dashboard | Dossier créé, sans code | `main.py` et `figures.py` (#9), cartes et choix de la période (#10), `data_source.py` (#11) |
+**Du téléchargement à l'affichage :**
 
-Les trois parties échangent le même tableau pandas : une ligne par jour, un index `date` trié et
-trois colonnes de prix, `indice`, `A` et `B`.
+1. **Prix :** par défaut, les prix viennent de Yahoo Finance et sont alignés sur les dates communes.
+   Si Yahoo Finance est indisponible, la page affiche un message d'erreur. Les prix fictifs ne sont
+   utilisés que si `MARKETPULSE_SAMPLE=1`.
+2. **Période :** le tableau est filtré sur les 1, 3, 6 ou 12 derniers mois (12 par défaut).
+3. **Calculs :** la base 100 et les KPI sont calculés sur la période filtrée, donc recalculés à
+   chaque changement de période.
+4. **Affichage :** le graphique montre les trois courbes. Les cartes montrent la performance de
+   chaque série et, pour les deux actions, l'écart avec l'indice.
+
+`kpi_table` calcule aussi le premier et le dernier prix, qui ne sont pas affichés dans les cartes. Les
+indicateurs de risque (volatilité annualisée, drawdown maximal et corrélation) sont calculés dans
+`src/analytics/risk.py`, mais ne sont pas affichés dans le dashboard.
+
+Les prix circulent entre les trois parties dans un même tableau pandas : une ligne par jour, un
+index `date` trié et trois colonnes, `indice`, `A` et `B`.
 
 ## 8. Tickets
 
@@ -116,7 +135,7 @@ Les critères d'acceptation de chaque ticket sont dans les Issues GitHub.
 
 ## 9. Lancement et tests
 
-- **Lancement prévu :** `python -m src.app.main` (pas encore disponible).
+- **Lancement :** `python -m src.app.main`.
 - **Tests :** `pytest -q`, sans accès réseau, avec des données fictives.
 - **Qualité :** `ruff check .` et `ruff format --check .`.
 - **CI :** GitHub Actions lance ces contrôles sur chaque pull request et à chaque push sur `main`.
@@ -125,7 +144,7 @@ Les critères d'acceptation de chaque ticket sont dans les Issues GitHub.
 
 | Risque | Réponse prévue |
 |---|---|
-| Panne de Yahoo Finance | Message d'erreur clair et mode échantillon signalé comme fictif |
+| Panne de Yahoo Finance | Message d'erreur clair, sans bascule automatique. Le mode échantillon peut être choisi avec `MARKETPULSE_SAMPLE=1` |
 | Dates décalées entre les séries | Conserver seulement les dates communes |
 | Retard d'un ticket | Traiter d'abord les KPI obligatoires |
 | Conflits Git | Une branche par ticket et une pull request relue avant fusion |

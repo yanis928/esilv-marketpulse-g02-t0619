@@ -12,8 +12,8 @@ Prérequis : Git et Python 3.12.
 Le dépôt est **privé** : pour le cloner, il faut un compte GitHub qui y a accès.
 
 ```
-git clone https://github.com/yanis928/-Projet_Python_git_linux
-cd ./-Projet_Python_git_linux
+git clone https://github.com/yanis928/esilv-marketpulse-g02-t0619
+cd ./esilv-marketpulse-g02-t0619
 ```
 
 Avec **GitHub Codespaces**, Python 3.12 est fourni et le dépôt est déjà cloné : il reste à suivre les

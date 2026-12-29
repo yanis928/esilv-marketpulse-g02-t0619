@@ -134,20 +134,20 @@ Les critères d'acceptation de chaque ticket sont dans les Issues GitHub.
 
 | Issue | Développe | Relit |
 |---|---|---|
-| [#1 Fondations du dépôt et CI](https://github.com/yanis928/-Projet_Python_git_linux/issues/1) | Yanis | Victor |
-| [#2 Cahier des charges PROJECT_SCOPE.md](https://github.com/yanis928/-Projet_Python_git_linux/issues/2) | Yanis | Jonas |
-| [#3 Téléchargement des trois séries](https://github.com/yanis928/-Projet_Python_git_linux/issues/3) | Victor | Jonas |
-| [#4 Nettoyage et alignement des dates](https://github.com/yanis928/-Projet_Python_git_linux/issues/4) | Victor | Yanis |
-| [#5 Erreurs de données et mode hors ligne](https://github.com/yanis928/-Projet_Python_git_linux/issues/5) | Victor | Stéphane |
-| [#6 Rendements, performance et base 100](https://github.com/yanis928/-Projet_Python_git_linux/issues/6) | Jonas | Victor |
-| [#7 Écarts avec l'indice et tableau de KPI](https://github.com/yanis928/-Projet_Python_git_linux/issues/7) | Jonas | Stéphane |
-| [#8 Indicateurs de risque](https://github.com/yanis928/-Projet_Python_git_linux/issues/8) | Jonas | Yanis |
-| [#9 Page Dash et graphique des trois courbes](https://github.com/yanis928/-Projet_Python_git_linux/issues/9) | Stéphane | Jonas |
-| [#10 Cartes de KPI et choix de la période](https://github.com/yanis928/-Projet_Python_git_linux/issues/10) | Stéphane | Victor |
-| [#11 Données réelles et messages d'erreur](https://github.com/yanis928/-Projet_Python_git_linux/issues/11) | Stéphane | Yanis |
-| [#12 Recette finale, README et version 1.0.0](https://github.com/yanis928/-Projet_Python_git_linux/issues/12) | Yanis | Victor |
-| [#13 Filtre de période](https://github.com/yanis928/-Projet_Python_git_linux/issues/13) | Yanis | Stéphane |
-| [#28 Amélioration du design](https://github.com/yanis928/-Projet_Python_git_linux/issues/28) | Yanis | Victor |
+| [#1 Fondations du dépôt et CI](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/1) | Yanis | Victor |
+| [#2 Cahier des charges PROJECT_SCOPE.md](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/2) | Yanis | Jonas |
+| [#3 Téléchargement des trois séries](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/3) | Victor | Jonas |
+| [#4 Nettoyage et alignement des dates](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/4) | Victor | Yanis |
+| [#5 Erreurs de données et mode hors ligne](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/5) | Victor | Stéphane |
+| [#6 Rendements, performance et base 100](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/6) | Jonas | Victor |
+| [#7 Écarts avec l'indice et tableau de KPI](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/7) | Jonas | Stéphane |
+| [#8 Indicateurs de risque](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/8) | Jonas | Yanis |
+| [#9 Page Dash et graphique des trois courbes](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/9) | Stéphane | Jonas |
+| [#10 Cartes de KPI et choix de la période](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/10) | Stéphane | Victor |
+| [#11 Données réelles et messages d'erreur](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/11) | Stéphane | Yanis |
+| [#12 Recette finale, README et version 1.0.0](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/12) | Yanis | Victor |
+| [#13 Filtre de période](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/13) | Yanis | Stéphane |
+| [#28 Amélioration du design](https://github.com/yanis928/esilv-marketpulse-g02-t0619/issues/28) | Yanis | Victor |
 
 ## 9. Lancement et tests
 

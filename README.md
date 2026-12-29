@@ -75,3 +75,10 @@ Le cahier des charges complet est dans [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOP
 
 Le fichier `tests/fixtures/prices_sample.csv` contient des **données fictives**, inventées pour
 les tests. Ce ne sont pas de vrais cours de bourse. Les tests n'appellent jamais Yahoo Finance.
+
+## Source des données
+
+Les prix viennent de Yahoo Finance, via la bibliothèque `yfinance`. On utilise la **clôture
+ajustée** (`auto_adjust=True`) : elle corrige les dividendes et les divisions d'actions. Sans
+cette correction, une division ferait croire à une chute brutale du cours alors que
+l'actionnaire n'a rien perdu.

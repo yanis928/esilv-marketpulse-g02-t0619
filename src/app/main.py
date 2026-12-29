@@ -1,18 +1,16 @@
 """Application Dash MarketPulse."""
 
-from pathlib import Path
-
 import pandas as pd
 from dash import Dash, Input, Output, dcc, html
 
 from src.analytics.kpi import kpi_table
 from src.analytics.performance import to_base100
 from src.analytics.period import period_summary, select_period
+from src.app.data_source import get_prices
 from src.app.figures import build_figure
+from src.data.errors import DataUnavailableError
 
 NAMES = {"indice": "NASDAQ Composite", "A": "Microsoft", "B": "NVIDIA"}
-
-PRICES_SAMPLE = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "prices_sample.csv"
 PERIOD_OPTIONS = [
     {"label": "1 mois", "value": 1},
     {"label": "3 mois", "value": 3},
@@ -65,17 +63,43 @@ def _build_kpi_cards(kpi: pd.DataFrame) -> list[html.Div]:
     return cards
 
 
-def create_app(prices: pd.DataFrame) -> Dash:
-    """Crée l'application Dash à partir d'un tableau de prix."""
+def create_app(
+    prices: pd.DataFrame | None = None,
+    *,
+    is_sample: bool = False,
+    error_message: str | None = None,
+) -> Dash:
+    """Crée l'application Dash avec les prix fournis ou un message d'erreur."""
     app = Dash(__name__)
     title = f"MarketPulse — {NAMES['indice']}, {NAMES['A']} et {NAMES['B']}"
 
+    if error_message is not None or prices is None:
+        message = error_message or "Données indisponibles."
+        app.layout = html.Div(
+            [
+                html.H1(title),
+                html.Div(
+                    message,
+                    id="error-message",
+                    style={
+                        "color": "#a00",
+                        "border": "1px solid #a00",
+                        "padding": "12px 16px",
+                        "borderRadius": "8px",
+                    },
+                ),
+            ]
+        )
+        return app
+
     base100, kpi, summary = update_view(prices, 12)
+    header: list = [html.H1(title)]
+    if is_sample:
+        header.append(html.P("Données fictives de test", style={"fontWeight": "bold"}))
 
     app.layout = html.Div(
         [
-            html.H1(title),
-            html.P("Données fictives de test", style={"fontWeight": "bold"}),
+            *header,
             html.Div(
                 [
                     html.Label("Période : "),
@@ -111,7 +135,15 @@ def create_app(prices: pd.DataFrame) -> Dash:
     return app
 
 
+def build_app() -> Dash:
+    """Charge les prix via get_prices() et gère les erreurs sans bascule silencieuse."""
+    try:
+        prices, is_sample = get_prices()
+    except (DataUnavailableError, ValueError) as exc:
+        return create_app(None, error_message=str(exc))
+    return create_app(prices, is_sample=is_sample)
+
+
 if __name__ == "__main__":
-    sample_prices = pd.read_csv(PRICES_SAMPLE, parse_dates=["date"], index_col="date")
-    dash_app = create_app(sample_prices)
+    dash_app = build_app()
     dash_app.run(debug=False)
